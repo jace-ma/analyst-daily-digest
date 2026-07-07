@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyst Report Daily Digest — 2026.04.14</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#ff6b35;--accent2:#ffd700;--buy:#ff4757;--hold:#ffa502;--nr:#747d8c;--green:#2ed573;--red:#ff4757;--blue:#1e90ff;--purple:#a855f7;--teal:#06d6a0}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.6}
+.container{max-width:1320px;margin:0 auto;padding:24px 20px}
+.header{background:linear-gradient(135deg,#161b22,#1a2332);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:24px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green))}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.header-title{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.header-sub{font-size:13px;color:var(--text2);margin-top:4px;line-height:1.7}
+.stat-boxes{display:flex;gap:14px;flex-wrap:wrap}
+.stat-box{text-align:center;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:10px 18px;min-width:85px}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1}
+.stat-num.total{color:var(--accent2)}.stat-num.buy{color:var(--buy)}.stat-num.hold{color:var(--hold)}.stat-num.nr{color:var(--nr)}
+.stat-label{font-size:11px;color:var(--text2);letter-spacing:1px;margin-top:4px}
+.headline-banner{background:linear-gradient(135deg,rgba(255,107,53,0.12),rgba(255,215,0,0.08));border:1px solid rgba(255,107,53,0.3);border-radius:14px;padding:24px 32px;text-align:center;margin-bottom:24px}
+.headline-banner h2{font-family:'Oswald',sans-serif;font-size:24px;color:var(--accent);font-weight:700}
+.headline-banner p{font-size:13px;color:var(--text2);margin-top:8px;line-height:1.8}
+.flash-banner{background:linear-gradient(135deg,rgba(255,165,2,0.15),rgba(255,71,87,0.1));border:2px solid var(--hold);border-radius:14px;padding:18px 24px;margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;animation:fp 3s infinite}
+@keyframes fp{0%,100%{border-color:var(--hold)}50%{border-color:var(--buy)}}
+.flash-banner .icon{font-size:32px}.flash-content h3{font-size:16px;font-weight:800;color:var(--accent2)}.flash-content p{font-size:13px;color:var(--text);line-height:1.7;margin-top:2px}
+.section-title{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.heatmap-section{margin-bottom:28px}.heatmap-grid{display:flex;flex-wrap:wrap;gap:8px}
+.hm-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:500;border:1px solid;transition:transform .15s}.hm-chip:hover{transform:translateY(-2px)}
+.hm-chip.hot5{background:rgba(255,71,87,0.25);border-color:var(--buy);color:var(--buy);font-weight:700}
+.hm-chip.hot4{background:rgba(255,71,87,0.18);border-color:var(--buy);color:var(--buy)}
+.hm-chip.hot3{background:rgba(255,165,2,0.15);border-color:var(--hold);color:var(--hold)}
+.hm-chip.hot2{background:rgba(30,144,255,0.12);border-color:var(--blue);color:var(--blue)}
+.hm-chip.hot1{background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text2)}
+.hm-count{background:rgba(255,255,255,0.1);border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700}
+.top3-section{margin-bottom:28px}.top3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.top3-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.top3-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.top3-card:nth-child(1)::before{background:var(--hold)}.top3-card:nth-child(2)::before{background:var(--accent2)}.top3-card:nth-child(3)::before{background:var(--teal)}
+.top3-rank{position:absolute;top:16px;right:20px;font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;opacity:.08}
+.top3-title{font-size:17px;font-weight:700;margin-bottom:4px}.top3-meta{font-size:12px;color:var(--text2);margin-bottom:12px}
+.opinion-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;margin-bottom:12px}
+.badge-buy{background:rgba(255,71,87,0.2);color:var(--buy)}.badge-split{background:rgba(255,165,2,0.2);color:var(--hold)}
+.top3-body{font-size:13px;color:var(--text2);line-height:1.8}
+.top3-tp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.tp-item{background:rgba(255,255,255,0.03);border-radius:8px;padding:8px 12px}
+.tp-item .label{font-size:11px;color:var(--text2)}.tp-item .value{font-size:16px;font-weight:700;font-family:'Oswald',sans-serif}.tp-item .value.up{color:var(--green)}
+.sector-section{margin-bottom:28px}.sector-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(580px,1fr));gap:16px}
+.sector-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.sector-header{padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);font-weight:700;font-size:15px}
+.sector-count{background:rgba(255,255,255,0.08);border-radius:12px;padding:2px 10px;font-size:12px;color:var(--text2)}
+.sector-table{width:100%;border-collapse:collapse;font-size:15px}
+.sector-table th{padding:12px 14px;text-align:left;font-size:13px;color:var(--text2);font-weight:600;border-bottom:1px solid var(--border)}
+.sector-table td{padding:11px 14px;border-bottom:1px solid rgba(48,54,61,0.5)}
+.sector-table tr:last-child td{border-bottom:none}.sector-table tr:hover{background:rgba(255,255,255,0.02)}
+.stock-name{font-weight:600;font-size:15px}
+.opinion-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600}
+.opinion-tag.buy{background:rgba(255,71,87,0.15);color:var(--buy)}.opinion-tag.hold{background:rgba(255,165,2,0.15);color:var(--hold)}.opinion-tag.nr{background:rgba(116,125,140,0.15);color:var(--nr)}
+.upside{color:var(--green);font-weight:600;font-size:15px}.key-point{font-size:13px;color:#ffffff;font-weight:500;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:28px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.chart-card h3{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.top10-list{list-style:none}.top10-item{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(48,54,61,0.4)}.top10-item:last-child{border-bottom:none}
+.top10-rank{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent2);width:28px;text-align:center}.top10-name{font-weight:600;font-size:13px;min-width:120px}
+.top10-bar-wrap{flex:1;background:rgba(255,255,255,0.04);border-radius:6px;height:24px;overflow:hidden}
+.top10-bar{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--teal));display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:12px;font-weight:700;color:#000}
+/* TP TRACKER */
+.tp-tracker{margin-bottom:28px}
+.tp-tracker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:16px}
+.tp-tracker-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.tp-tracker-card h3{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.tp-row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(48,54,61,0.4);font-size:13px}.tp-row:last-child{border-bottom:none}
+.tp-stock{font-weight:600;min-width:110px;color:var(--text)}.tp-broker{font-size:11px;color:var(--text2);min-width:60px}
+.tp-arrow{font-size:16px;min-width:24px;text-align:center}.tp-arrow.up{color:var(--green)}.tp-arrow.down{color:var(--red)}
+.tp-old{font-size:12px;color:var(--text2);text-decoration:line-through;min-width:70px;text-align:right}
+.tp-new{font-weight:700;min-width:80px;text-align:right}.tp-new.up{color:var(--green)}.tp-new.down{color:var(--red)}
+.tp-pct{font-size:12px;font-weight:700;min-width:60px;text-align:right;padding:2px 6px;border-radius:4px}
+.tp-pct.up{background:rgba(46,213,115,0.15);color:var(--green)}.tp-pct.down{background:rgba(255,71,87,0.15);color:var(--red)}
+.tp-summary{display:flex;gap:16px;margin-bottom:16px}
+.tp-sum-box{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 20px;text-align:center;flex:1}
+.tp-sum-box .num{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1}.tp-sum-box .lbl{font-size:11px;color:var(--text2);margin-top:4px}
+.divergence-section{margin-bottom:28px;background:linear-gradient(135deg,rgba(255,165,2,0.06),rgba(255,71,87,0.06));border:1px solid rgba(255,165,2,0.2);border-radius:14px;padding:24px}
+.divergence-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}.divergence-header h3{font-size:16px;font-weight:700}
+.divergence-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(255,165,2,0.2);color:var(--hold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.divergence-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.div-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
+.div-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.div-card-title{font-weight:600;font-size:14px}
+.div-opinion{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.div-opinion.buy-tag{background:rgba(255,71,87,0.2);color:var(--buy)}.div-opinion.hold-tag{background:rgba(116,125,140,0.2);color:var(--nr)}
+.div-card-body{font-size:12px;color:var(--text2);line-height:1.7}
+.theme-section{margin-bottom:28px}.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:16px}
+.theme-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.theme-card h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.theme-item{font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid rgba(48,54,61,0.4);line-height:1.8}.theme-item:last-child{border-bottom:none}.theme-item strong{color:var(--text)}
+.theme-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(255,107,53,0.15);color:var(--accent);font-size:11px;font-weight:700;margin-right:8px}
+.caution-item{font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid rgba(48,54,61,0.4);line-height:1.8}.caution-item:last-child{border-bottom:none}.caution-stock{color:var(--hold);font-weight:600}
+.footer{text-align:center;padding:24px;font-size:12px;color:var(--text2);border-top:1px solid var(--border);margin-top:20px;line-height:1.8}
+@media(max-width:768px){.container{padding:12px}.header-title{font-size:22px}.stat-num{font-size:32px}.headline-banner h2{font-size:18px}.sector-grid,.top3-grid,.chart-grid,.theme-grid,.tp-tracker-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-title">Analyst Report Daily Digest</div>
+      <div class="header-sub">2026. 04. 14 화요일 — FnGuide 리포트 종합 분석 🔥🔥🔥 대한항공 10건 "1Q 서프라이즈 but 의견 분열" + 효성중공업 TP 420만 + NAVER 4건 + 카카오 4건</div>
+    </div>
+    <div class="stat-boxes">
+      <div class="stat-box"><div class="stat-num total">168</div><div class="stat-label">전체 리포트</div></div>
+      <div class="stat-box"><div class="stat-num buy">132</div><div class="stat-label">BUY / 매수</div></div>
+      <div class="stat-box"><div class="stat-num hold">5</div><div class="stat-label">HOLD / 중립</div></div>
+      <div class="stat-box"><div class="stat-num nr">31</div><div class="stat-label">NR / 기타</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASH: 대한항공 의견 분열 -->
+<div class="flash-banner">
+  <div class="icon">✈️⚔️</div>
+  <div class="flash-content">
+    <h3>대한항공 10건 — 1Q 서프라이즈(OP 5,169억 컨센+34.5%) but BUY 8건 vs HOLD 2건 의견 분열!</h3>
+    <p>1Q OP 5,169억 컨센 34.5% 상회 서프라이즈. 장거리 노선 호실적. 그러나 삼성증권 HOLD 하향(TP 26K) "2Q 유가 영향 본격화" vs KB "고유가 시대 대비 시장을 놀래야" BUY TP 36K</p>
+  </div>
+</div>
+
+<div class="headline-banner">
+  <h2>168건 — 대한항공 10건 의견 분열 + 효성중공업 TP 420만(유안타) + NAVER 4건 "AI 디레이팅" + 카카오 4건 "AI 슈퍼앱"</h2>
+  <p>대한항공 BUY 8 vs HOLD 2 "1Q 서프라이즈 but 2Q 유가 역풍" | NAVER 4건 TP 240~350K "커머스 성장 + AI 투자 확대 딜레마" | 카카오 4건 TP 59~76K "광고 고성장, AI 슈퍼앱" | LS ELECTRIC 3건 "빅테크 수주 가속" | 일진전기 3건 "증설 Full CAPA" | HD현대일렉트릭 3건 TP 1,280~1,320K | 효성중공업 유안타 TP 4,200,000 | 현대글로비스 3건 "중동에도 견조" | 클래시스 3건 "브라질+유럽"</p>
+</div>
+
+<!-- HEATMAP -->
+<div class="heatmap-section">
+  <div class="section-title"><span style="font-size:22px">🔥</span> 리포트 히트맵</div>
+  <div class="heatmap-grid">
+    <div class="hm-chip hot5">대한항공 <span class="hm-count">10</span></div>
+    <div class="hm-chip hot4">NAVER <span class="hm-count">4</span></div>
+    <div class="hm-chip hot4">카카오 <span class="hm-count">4</span></div>
+    <div class="hm-chip hot3">LS ELECTRIC <span class="hm-count">3</span></div>
+    <div class="hm-chip hot3">일진전기 <span class="hm-count">3</span></div>
+    <div class="hm-chip hot3">HD현대일렉트릭 <span class="hm-count">3</span></div>
+    <div class="hm-chip hot3">현대글로비스 <span class="hm-count">3</span></div>
+    <div class="hm-chip hot3">클래시스 <span class="hm-count">3</span></div>
+    <div class="hm-chip hot3">에스엠 <span class="hm-count">3</span></div>
+    <div class="hm-chip hot3">산일전기 <span class="hm-count">3</span></div>
+    <div class="hm-chip hot2">효성중공업 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">현대건설 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">삼성증권 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">대한전선 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">SK <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">신세계 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">롯데정밀화학 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">GS건설 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">현대모비스 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">LG디스플레이 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">한화오션 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">현대제철 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">롯데쇼핑 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">에이피알 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">S-Oil <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">BGF리테일 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">스튜디오드래곤 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">DL이앤씨 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">롯데렌탈 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot2">BNK금융지주 <span class="hm-count">2</span></div>
+    <div class="hm-chip hot1">SK하이닉스</div><div class="hm-chip hot1">기아</div><div class="hm-chip hot1">삼양식품</div>
+    <div class="hm-chip hot1">현대차</div><div class="hm-chip hot1">삼성화재</div><div class="hm-chip hot1">POSCO홀딩스</div>
+    <div class="hm-chip hot1">삼성중공업</div><div class="hm-chip hot1">HD한국조선해양</div><div class="hm-chip hot1">현대백화점</div>
+    <div class="hm-chip hot1">로보티즈</div><div class="hm-chip hot1">파마리서치</div><div class="hm-chip hot1">에코프로비엠</div>
+    <div class="hm-chip hot1">SK텔레콤</div><div class="hm-chip hot1">삼성에스디에스</div><div class="hm-chip hot1">경동나비엔</div>
+    <div class="hm-chip hot1">OCI홀딩스</div><div class="hm-chip hot1">GS리테일</div><div class="hm-chip hot1">태광</div>
+    <div class="hm-chip hot1">성광벤드</div><div class="hm-chip hot1">LIG디펜스</div><div class="hm-chip hot1">한국금융지주</div>
+    <div class="hm-chip hot1">NH투자증권</div><div class="hm-chip hot1">강원랜드</div><div class="hm-chip hot1">파라다이스</div>
+  </div>
+</div>
+
+<!-- 의견 분열: 대한항공 -->
+<div class="divergence-section">
+  <div class="divergence-header"><span style="font-size:22px">⚔️</span><h3>의견 분열 — 대한항공 (BUY 8건 vs HOLD 2건)</h3><span class="divergence-tag">⚡ ALERT</span></div>
+  <div class="divergence-cards">
+    <div class="div-card">
+      <div class="div-card-header"><div class="div-card-title">KB증권 (강성진)</div><span class="div-opinion buy-tag">BUY TP 36,000</span></div>
+      <div class="div-card-body">"고유가 시대에 대한 철저한 대비로 시장을 놀래야" — 1Q OP 5,169억 컨센+34.5%, 장거리 호실적</div>
+    </div>
+    <div class="div-card">
+      <div class="div-card-header"><div class="div-card-title">다올투자 (오정하)</div><span class="div-opinion buy-tag">BUY TP 34,000</span></div>
+      <div class="div-card-body">"1Q Re: 같은 일도 대감집에서" — 사업부별 매출 국제선 2.5조, 화물 1.1조 기록</div>
+    </div>
+    <div class="div-card">
+      <div class="div-card-header"><div class="div-card-title">한화투자 (박수영)</div><span class="div-opinion buy-tag">BUY TP 32,000</span></div>
+      <div class="div-card-body">"[1Q Review] 별도 서프라이즈" — 2Q부터 유류비 타격 있겠지만, 수요는 여전히 건조</div>
+    </div>
+    <div class="div-card" style="border-color:rgba(255,165,2,0.3)">
+      <div class="div-card-header"><div class="div-card-title">삼성증권 (김영호) ×2</div><span class="div-opinion hold-tag">HOLD TP 26,000 ↓</span></div>
+      <div class="div-card-body">"Solid 1Q results, but oil and forex headwinds" — Cutting TP to 26K and <strong style="color:var(--red)">downgrading to HOLD</strong>. 2Q 유가+환율 역풍 본격 반영. 1Q review: 별도 실적 강세는 지속하나 TP 하향, HOLD 조정</div>
+    </div>
+    <div class="div-card">
+      <div class="div-card-header"><div class="div-card-title">신한투자 (최민기)</div><span class="div-opinion buy-tag">매수 TP 28,000</span></div>
+      <div class="div-card-body">"물이 빠지고 진짜 실력이 드러날 때 / True strengths to come into view" — 단기 실적 부진은 불가피하나 길게 보면 기회</div>
+    </div>
+    <div class="div-card">
+      <div class="div-card-header"><div class="div-card-title">유안타증권 (최지윤)</div><span class="div-opinion buy-tag">BUY TP 32,000</span></div>
+      <div class="div-card-body">"단기 눈높이는 낮추나, 중장기 성장 스토리는 유효" — 장거리 노선의 힘</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP3 -->
+<div class="top3-section">
+  <div class="section-title"><span style="font-size:22px">✨</span> TODAY'S SPOTLIGHT — 핵심 종목 TOP 3</div>
+  <div class="top3-grid">
+    <div class="top3-card">
+      <div class="top3-rank">1</div>
+      <div class="top3-title">전력기기 — 효성중공업 TP 420만 + 일진전기 "Full CAPA"</div>
+      <div class="top3-meta">효성중공업 유안타 TP 4,200,000 | 일진전기 3건 TP 100~110K | LS ELECTRIC 3건 TP 228~260K</div>
+      <span class="opinion-badge badge-buy">전원 BUY/매수</span>
+      <div class="top3-body">
+        📌 <strong>유안타(손현정)×2</strong> 효성중공업 TP <strong style="color:var(--accent2)">4,200,000</strong> "1Q26 earnings an illusion, 2Q부터 더 커진다"<br>
+        📌 <strong>일진전기 3건</strong> 유안타×2 + 신한 "증설 Full CAPA, 북미 UHV 변압기 공급 확대" TP 100~110K<br>
+        📌 <strong>LS ELECTRIC 3건</strong> 유안타×2 + KB "빅테크 고객 확대, 수주 모멘텀 가속" TP 228~260K<br>
+        📌 <strong>HD현대일렉트릭 3건</strong> 유안타 + LS + 유안타 "일시적 조정, 성장 방향성 유효" TP 1,280~1,320K<br>
+        📌 <strong>산일전기 3건</strong> 유안타×2 + 신한 "Earnings power proven, 밸류에이션 할인 축소" TP 180~239K
+      </div>
+      <div class="top3-tp-grid">
+        <div class="tp-item"><div class="label">효성중공업 (유안타)</div><div class="value up">4,200,000</div></div>
+        <div class="tp-item"><div class="label">HD현대일렉 (유안타)</div><div class="value up">1,320,000</div></div>
+        <div class="tp-item"><div class="label">LS ELECTRIC (유안타)</div><div class="value up">260,000</div></div>
+        <div class="tp-item"><div class="label">산일전기 (유안타)</div><div class="value up">239,000</div></div>
+      </div>
+    </div>
+
+    <div class="top3-card">
+      <div class="top3-rank">2</div>
+      <div class="top3-title">NAVER 4건 + 카카오 4건 "AI 플랫폼 대전"</div>
+      <div class="top3-meta">NAVER TP 240~350K | 카카오 TP 59~76K</div>
+      <span class="opinion-badge badge-buy">전원 BUY/매수</span>
+      <div class="top3-body">
+        📌 <strong>NAVER</strong>: 교보 TP 350,000 최고가 "에이전트 간 디지털 네이티브 결제 영위". DS투자 "AI 디레이팅 지속, 결국 돌파구는 커머스와 크립토". 신한×2 "커머스 중심 전략 유지, C2C 반등"<br>
+        📌 <strong>카카오</strong>: 교보 "카나리의 외부 생태계 연결 시작" TP 76K. 신한×2 "광고 고성장+수익성 개선, B2C Agent 기대". DS투자 "AI 슈퍼앱에 가장 가깝다" TP 71K
+      </div>
+      <div class="top3-tp-grid">
+        <div class="tp-item"><div class="label">NAVER 최고 (교보)</div><div class="value up">350,000</div></div>
+        <div class="tp-item"><div class="label">NAVER 상승여력</div><div class="value up">+33.0%</div></div>
+        <div class="tp-item"><div class="label">카카오 최고 (교보)</div><div class="value up">76,000</div></div>
+        <div class="tp-item"><div class="label">카카오 상승여력</div><div class="value up">+53.4%</div></div>
+      </div>
+    </div>
+
+    <div class="top3-card">
+      <div class="top3-rank">3</div>
+      <div class="top3-title">대한항공 10건 "1Q 서프라이즈 but 의견 분열"</div>
+      <div class="top3-meta">A003490 · 항공 · TP 26,000~36,000 · 전일종가 24,800</div>
+      <span class="opinion-badge badge-split">BUY 8 vs HOLD 2 ⚡분열</span>
+      <div class="top3-body">
+        📌 1Q OP 5,169억 컨센+34.5% 상회 — 장거리 노선+화물 호조<br>
+        📌 <strong>KB</strong> BUY TP 36K "고유가 대비 시장을 놀래야" (최고가)<br>
+        📌 <strong>삼성×2</strong> <span style="color:var(--red)">HOLD TP 26K ↓ 하향</span> "2Q 유가+환율 역풍"<br>
+        📌 핵심 논쟁: 1Q 서프라이즈의 지속가능성 vs 2Q 유류비 타격 본격화
+      </div>
+      <div class="top3-tp-grid">
+        <div class="tp-item"><div class="label">최고 TP (KB)</div><div class="value up">36,000</div></div>
+        <div class="tp-item"><div class="label">최저 TP (삼성 HOLD)</div><div class="value" style="color:var(--red)">26,000</div></div>
+        <div class="tp-item"><div class="label">1Q OP</div><div class="value up">5,169억</div></div>
+        <div class="tp-item"><div class="label">컨센 상회</div><div class="value up">+34.5%</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTOR TABLES -->
+<div class="sector-section">
+  <div class="section-title"><span style="font-size:22px">📋</span> 섹터별 주요 종목</div>
+  <div class="sector-grid">
+    <div class="sector-card">
+      <div class="sector-header">⚡ 전력기기 / 건설 / 방산 <span class="sector-count">28건</span></div>
+      <table class="sector-table"><thead><tr><th>종목</th><th>의견</th><th>목표가</th><th>전일종가</th><th>상승여력</th><th>핵심</th></tr></thead><tbody>
+        <tr><td class="stock-name">효성중공업</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>4,200,000</td><td>2,965,000</td><td class="upside">+41.7%</td><td class="key-point">2Q 이익 레벨 상향, 숫자로 확인</td></tr>
+        <tr><td class="stock-name">일진전기</td><td><span class="opinion-tag buy">BUY(3)</span></td><td>100~110K</td><td>86,800</td><td class="upside">+21.2%</td><td class="key-point">증설 Full CAPA, UHV 북미</td></tr>
+        <tr><td class="stock-name">LS ELECTRIC</td><td><span class="opinion-tag buy">BUY(3)</span></td><td>228~260K</td><td>186,800</td><td class="upside">+30.5%</td><td class="key-point">빅테크 수주, 반복 수주 구조</td></tr>
+        <tr><td class="stock-name">HD현대일렉트릭</td><td><span class="opinion-tag buy">BUY(3)</span></td><td>1,280~1,320K</td><td>1,050,000</td><td class="upside">+23.8%</td><td class="key-point">일시적 조정, 성장 방향성 유효</td></tr>
+        <tr><td class="stock-name">산일전기</td><td><span class="opinion-tag buy">BUY(3)</span></td><td>180~239K</td><td>194,300</td><td class="upside">+11.6%</td><td class="key-point">Earnings proven, 밸류에이션 할인↓</td></tr>
+        <tr><td class="stock-name">대한전선</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>39,000</td><td>41,250</td><td class="upside">—</td><td class="key-point">고수익 프로젝트 비중↑, 컨센 상회</td></tr>
+        <tr><td class="stock-name">현대건설</td><td><span class="opinion-tag buy">매수(2)</span></td><td>220,000</td><td>179,100</td><td class="upside">+22.8%</td><td class="key-point">무난한 실적, 원전 모멘텀 강화</td></tr>
+        <tr><td class="stock-name">GS건설</td><td><span class="opinion-tag buy">매수(2)</span></td><td>47.5~48K</td><td>41,000</td><td class="upside">+15.9%</td><td class="key-point">실적 상향 가능성, 플랜트 확장</td></tr>
+        <tr><td class="stock-name">DL이앤씨</td><td><span class="opinion-tag buy">매수(2)</span></td><td>120,000</td><td>102,500</td><td class="upside">+17.1%</td><td class="key-point">X-energy 파트너, SMR 기대</td></tr>
+        <tr><td class="stock-name">LIG디펜스</td><td><span class="opinion-tag buy">매수</span></td><td>1,200,000</td><td>893,000</td><td class="upside">+34.4%</td><td class="key-point">탄탄한 펀더멘탈+방공 미사일</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sector-card">
+      <div class="sector-header">✈️ 항공 / 해운 / 조선 <span class="sector-count">18건</span></div>
+      <table class="sector-table"><thead><tr><th>종목</th><th>의견</th><th>목표가</th><th>전일종가</th><th>상승여력</th><th>핵심</th></tr></thead><tbody>
+        <tr><td class="stock-name">대한항공</td><td><span class="opinion-tag buy">BUY(8)/HOLD(2)</span></td><td>26~36K</td><td>24,800</td><td class="upside">+24.6%</td><td class="key-point">1Q OP 5,169억 +34.5%, 의견 분열</td></tr>
+        <tr><td class="stock-name">한화오션</td><td><span class="opinion-tag buy">매수(2)</span></td><td>154~175K</td><td>125,800</td><td class="upside">+30.8%</td><td class="key-point">6월 군함 수주 모멘텀 + 특수선</td></tr>
+        <tr><td class="stock-name">현대글로비스</td><td><span class="opinion-tag buy">BUY(3)</span></td><td>320,000</td><td>220,500</td><td class="upside">+45.1%</td><td class="key-point">단단해진 체력, 중동 제한적</td></tr>
+        <tr><td class="stock-name">삼성중공업</td><td><span class="opinion-tag buy">BUY</span></td><td>39~40K</td><td>28,100</td><td class="upside">+40.6%</td><td class="key-point">기대가 증명되는 구간</td></tr>
+        <tr><td class="stock-name">HD현대중공업</td><td><span class="opinion-tag buy">매수</span></td><td>730,000</td><td>474,500</td><td class="upside">+53.8%</td><td class="key-point">따뜻한 실적, 시원한 수주</td></tr>
+        <tr><td class="stock-name">HMM</td><td><span class="opinion-tag hold">HOLD</span></td><td>21,000</td><td>21,100</td><td class="upside">—</td><td class="key-point">수요 증가 요인 확인 필요</td></tr>
+        <tr><td class="stock-name">팬오션</td><td><span class="opinion-tag buy">BUY</span></td><td>6,800</td><td>5,370</td><td class="upside">+26.6%</td><td class="key-point">벌크 부진 but 탱커·LNG 만회</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sector-card">
+      <div class="sector-header">📱 플랫폼 / 엔터 <span class="sector-count">18건</span></div>
+      <table class="sector-table"><thead><tr><th>종목</th><th>의견</th><th>목표가</th><th>전일종가</th><th>상승여력</th><th>핵심</th></tr></thead><tbody>
+        <tr><td class="stock-name">NAVER</td><td><span class="opinion-tag buy">BUY(4)</span></td><td>240~350K</td><td>211,000</td><td class="upside">+33.0%</td><td class="key-point">커머스+AI 투자 확대 딜레마</td></tr>
+        <tr><td class="stock-name">카카오</td><td><span class="opinion-tag buy">BUY(4)</span></td><td>59~76K</td><td>49,600</td><td class="upside">+36.1%</td><td class="key-point">광고 고성장, AI 슈퍼앱 가깝다</td></tr>
+        <tr><td class="stock-name">에스엠</td><td><span class="opinion-tag buy">매수(3)</span></td><td>120~130K</td><td>85,800</td><td class="upside">+45.8%</td><td class="key-point">무난한 실적, 안정적 연중</td></tr>
+        <tr><td class="stock-name">스튜디오드래곤</td><td><span class="opinion-tag buy">매수(2)</span></td><td>52~53K</td><td>35,450</td><td class="upside">+48.2%</td><td class="key-point">우주를 즐겨라 해외 판매 호조</td></tr>
+        <tr><td class="stock-name">로보티즈</td><td><span class="opinion-tag buy">BUY</span></td><td>320,000</td><td>262,500</td><td class="upside">+21.9%</td><td class="key-point">우즈벡 공장 가동→26 Top-line↑</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sector-card">
+      <div class="sector-header">🛒 소비재 / K-뷰티 / 유통 <span class="sector-count">28건</span></div>
+      <table class="sector-table"><thead><tr><th>종목</th><th>의견</th><th>목표가</th><th>전일종가</th><th>상승여력</th><th>핵심</th></tr></thead><tbody>
+        <tr><td class="stock-name">삼양식품</td><td><span class="opinion-tag buy">BUY</span></td><td>1,800,000</td><td>1,281,000</td><td class="upside">+40.5%</td><td class="key-point">방향성은 여전하다, OPM 23.8%</td></tr>
+        <tr><td class="stock-name">에이피알</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>480~510K</td><td>399,500</td><td class="upside">+23.8%</td><td class="key-point">Amaze! 유럽 B2B 폭발 지속</td></tr>
+        <tr><td class="stock-name">클래시스</td><td><span class="opinion-tag buy">BUY(3)</span></td><td>74~87K</td><td>56,700</td><td class="upside">+41.8%</td><td class="key-point">브라질+유럽, 1Q 저점 계단식 성장</td></tr>
+        <tr><td class="stock-name">신세계</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>420~480K</td><td>345,500</td><td class="upside">+30.4%</td><td class="key-point">백화점 연세 턴어라운드, 명품+외국인</td></tr>
+        <tr><td class="stock-name">롯데쇼핑</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>135~150K</td><td>107,400</td><td class="upside">+32.8%</td><td class="key-point">든든한 백화점, 이익 비중 97%</td></tr>
+        <tr><td class="stock-name">BGF리테일</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>158~170K</td><td>127,300</td><td class="upside">+28.8%</td><td class="key-point">레버리지 효과, Top2 재편</td></tr>
+        <tr><td class="stock-name">현대백화점</td><td><span class="opinion-tag buy">BUY</span></td><td>147,000</td><td>85,800</td><td class="upside">+71.3%</td><td class="key-point">1Q OP -9% YoY 컨센 부합</td></tr>
+        <tr><td class="stock-name">파마리서치</td><td><span class="opinion-tag buy">매수</span></td><td>430,000</td><td>298,500</td><td class="upside">+44.1%</td><td class="key-point">1Q 숨고르기, 2Q 성장 사이클 재개</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sector-card">
+      <div class="sector-header">🏦 금융 / 자동차 / 소재 <span class="sector-count">30건</span></div>
+      <table class="sector-table"><thead><tr><th>종목</th><th>의견</th><th>목표가</th><th>전일종가</th><th>상승여력</th><th>핵심</th></tr></thead><tbody>
+        <tr><td class="stock-name">삼성화재</td><td><span class="opinion-tag buy">BUY</span></td><td>650,000</td><td>486,000</td><td class="upside">+33.7%</td><td class="key-point">충분한 주가 조정 후 Buy 상향</td></tr>
+        <tr><td class="stock-name">SK하이닉스</td><td><span class="opinion-tag buy">BUY</span></td><td>1,900,000</td><td>1,136,000</td><td class="upside">+67.3%</td><td class="key-point">실적 가속 구간 진입</td></tr>
+        <tr><td class="stock-name">현대차</td><td><span class="opinion-tag buy">BUY</span></td><td>650,000</td><td>508,000</td><td class="upside">+27.9%</td><td class="key-point">불확실성 클수록 대장주 찾기</td></tr>
+        <tr><td class="stock-name">기아</td><td><span class="opinion-tag buy">BUY</span></td><td>190,000</td><td>151,500</td><td class="upside">+25.4%</td><td class="key-point">HEV+EV 모두 좋아지는 중</td></tr>
+        <tr><td class="stock-name">현대모비스</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>560~590K</td><td>391,500</td><td class="upside">+47.0%</td><td class="key-point">AS 기반+로봇/SDV 전략 핵심</td></tr>
+        <tr><td class="stock-name">POSCO홀딩스</td><td><span class="opinion-tag buy">BUY</span></td><td>550,000</td><td>368,000</td><td class="upside">+49.5%</td><td class="key-point">철강 스프레드 약화에도 든든한 이익</td></tr>
+        <tr><td class="stock-name">삼성증권</td><td><span class="opinion-tag buy">매수(2)</span></td><td>135~140K</td><td>105,900</td><td class="upside">+29.8%</td><td class="key-point">변동성 속 이익 성장+배당수익률</td></tr>
+        <tr><td class="stock-name">SK</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>465~490K</td><td>342,000</td><td class="upside">+39.6%</td><td class="key-point">실적 호조+주주환원 확대</td></tr>
+        <tr><td class="stock-name">S-Oil</td><td><span class="opinion-tag buy">BUY(2)</span></td><td>150,000</td><td>122,000</td><td class="upside">+23.0%</td><td class="key-point">공급 타이트→서프라이즈</td></tr>
+        <tr><td class="stock-name">에코프로비엠</td><td><span class="opinion-tag buy">T-BUY</span></td><td>220,000</td><td>202,500</td><td class="upside">+8.6%</td><td class="key-point">유럽 내 추가 고객사 기대감 유효</td></tr>
+        <tr><td class="stock-name">미래에셋증권</td><td><span class="opinion-tag hold">중립</span></td><td>—</td><td>69,700</td><td>—</td><td class="key-point">SpaceX 관련 대규모 평가이익</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- TP TRACKER -->
+<div class="tp-tracker">
+  <div class="section-title"><span style="font-size:22px">📈📉</span> 목표주가 변동 트래커</div>
+  <div class="tp-summary">
+    <div class="tp-sum-box"><div class="num" style="color:var(--green)">14</div><div class="lbl">TP 상향</div></div>
+    <div class="tp-sum-box"><div class="num" style="color:var(--red)">8</div><div class="lbl">TP 하향</div></div>
+    <div class="tp-sum-box"><div class="num" style="color:var(--blue)">2</div><div class="lbl">의견 변경</div></div>
+    <div class="tp-sum-box"><div class="num" style="color:var(--accent2)">1.75:1</div><div class="lbl">상향/하향 비율</div></div>
+  </div>
+  <div class="tp-tracker-grid">
+    <div class="tp-tracker-card">
+      <h3><span style="color:var(--green)">▲</span> 주요 TP 상향</h3>
+      <div class="tp-row"><span class="tp-stock">효성중공업</span><span class="tp-broker">유안타</span><span class="tp-arrow up">▲</span><span class="tp-old">4,000,000</span><span class="tp-new up">4,200,000</span><span class="tp-pct up">+5.0%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 2Q 이익 레벨 더 커진다, 리드타임 3년+ 장기화로 수주잔고 안정적</div>
+      <div class="tp-row"><span class="tp-stock">삼성화재</span><span class="tp-broker">NH투자</span><span class="tp-arrow up">▲</span><span class="tp-old">600,000</span><span class="tp-new up">650,000</span><span class="tp-pct up">+8.3%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 충분한 주가 조정 후 Buy 상향 동반, 전향적 자본정책 기대</div>
+      <div class="tp-row"><span class="tp-stock">현대백화점</span><span class="tp-broker">키움</span><span class="tp-arrow up">▲</span><span class="tp-old">130,000</span><span class="tp-new up">147,000</span><span class="tp-pct up">+13.1%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 1Q 백화점 호조 + 지누스 부진 상쇄, 고소득층+외국인 소비 확대</div>
+      <div class="tp-row"><span class="tp-stock">BGF리테일</span><span class="tp-broker">키움</span><span class="tp-arrow up">▲</span><span class="tp-old">150,000</span><span class="tp-new up">160,000</span><span class="tp-pct up">+6.7%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 편의점 Top2 재편 효과 + 기존점 3% 성장 + 피해지원금 수혜 기대</div>
+      <div class="tp-row"><span class="tp-stock">삼성E&A</span><span class="tp-broker">KB</span><span class="tp-arrow up">▲</span><span class="tp-old">58,000</span><span class="tp-new up">67,000</span><span class="tp-pct up">+15.5%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 업종 최선호주, 밸류에이션 정상화 넘어 리레이팅. P/B 3.5배 가능</div>
+      <div class="tp-row"><span class="tp-stock">NHN KCP</span><span class="tp-broker">교보</span><span class="tp-arrow up">▲</span><span class="tp-old">18,000</span><span class="tp-new up">20,000</span><span class="tp-pct up">+11.1%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 에이전트 결제를 통한 새로운 성장 동력, TP 2만원으로 상향</div>
+      <div class="tp-row"><span class="tp-stock">NHN</span><span class="tp-broker">교보</span><span class="tp-arrow up">▲</span><span class="tp-old">45,000</span><span class="tp-new up">49,000</span><span class="tp-pct up">+8.9%</span></div>
+      <div style="font-size:11px;color:var(--green);padding:0 0 6px 122px;line-height:1.5">→ 2Q26부터 본격 성장 재개, 매출&영업이익 컨센 부합 + GPUaaS 기대</div>
+    </div>
+    <div class="tp-tracker-card">
+      <h3><span style="color:var(--red)">▼</span> 주요 TP 하향</h3>
+      <div class="tp-row"><span class="tp-stock">대한항공</span><span class="tp-broker">삼성</span><span class="tp-arrow down">▼</span><span class="tp-old">32,000</span><span class="tp-new down">26,000</span><span class="tp-pct down">-18.8%</span></div>
+      <div style="font-size:11px;color:var(--text2);padding:0 0 6px 122px;line-height:1.5">→ 1Q 서프라이즈에도 2Q 유가+환율 역풍 본격화. BUY→HOLD 하향 동반, TP 32K→26K</div>
+      <div class="tp-row"><span class="tp-stock">강원랜드</span><span class="tp-broker">키움</span><span class="tp-arrow down">▼</span><span class="tp-old">23,000</span><span class="tp-new down">22,000</span><span class="tp-pct down">-4.3%</span></div>
+      <div style="font-size:11px;color:var(--text2);padding:0 0 6px 122px;line-height:1.5">→ 리노베이션+비용 부담으로 컨센 하회, 단기적 수익성 하향 소폭 반영</div>
+      <div class="tp-row"><span class="tp-stock">한세실업</span><span class="tp-broker">대신</span><span class="tp-arrow down">▼</span><span class="tp-old">18,000</span><span class="tp-new down">14,000</span><span class="tp-pct down">-22.2%</span></div>
+      <div style="font-size:11px;color:var(--text2);padding:0 0 6px 122px;line-height:1.5">→ 매출 성장률 부진으로 아쉬운 실적 예상, 관세 불확실성 지속</div>
+      <div class="tp-row"><span class="tp-stock">클래시스</span><span class="tp-broker">삼성</span><span class="tp-arrow down">▼</span><span class="tp-old">87,000</span><span class="tp-new down">81,000</span><span class="tp-pct down">-6.9%</span></div>
+      <div style="font-size:11px;color:var(--text2);padding:0 0 6px 122px;line-height:1.5">→ 1Q 계단식 저점 구간 + 브라질/유럽 확장 중이나 단기 실적 추정치 소폭 하향 반영</div>
+      <div style="margin-top:16px">
+        <h3 style="font-size:14px;color:var(--blue);margin-bottom:10px"><span>🔄</span> 의견 변경</h3>
+        <div class="tp-row"><span class="tp-stock">삼성화재</span><span class="tp-broker">NH투자</span><span class="tp-arrow up">▲</span><span class="tp-old" style="text-decoration:none;color:var(--hold)">HOLD</span><span class="tp-new up">→ BUY</span><span class="tp-pct up">상향</span></div>
+        <div class="tp-row"><span class="tp-stock">대한항공</span><span class="tp-broker">삼성</span><span class="tp-arrow down">▼</span><span class="tp-old" style="text-decoration:none;color:var(--buy)">BUY</span><span class="tp-new down">→ HOLD</span><span class="tp-pct down">하향</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="chart-grid">
+  <div class="chart-card">
+    <h3><span>📊</span> 산업별 리포트 발간 현황</h3>
+    <div><canvas id="sectorCountChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3><span>🚀</span> 상승여력 TOP 10</h3>
+    <ul class="top10-list">
+      <li class="top10-item"><span class="top10-rank">1</span><span class="top10-name">현대백화점</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:100%">+71.3%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">2</span><span class="top10-name">SK하이닉스</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:94%">+67.3%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">3</span><span class="top10-name">HD현대중공업</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:75%">+53.8%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">4</span><span class="top10-name">카카오(교보)</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:75%">+53.4%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">5</span><span class="top10-name">POSCO홀딩스</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:69%">+49.5%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">6</span><span class="top10-name">스튜디오드래곤</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:68%">+48.2%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">7</span><span class="top10-name">현대모비스</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:66%">+47.0%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">8</span><span class="top10-name">에스엠</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:64%">+45.8%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">9</span><span class="top10-name">현대글로비스</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:63%">+45.1%</div></div></li>
+      <li class="top10-item"><span class="top10-rank">10</span><span class="top10-name">파마리서치</span><div class="top10-bar-wrap"><div class="top10-bar" style="width:62%">+44.1%</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- INDUSTRY BULL/BEAR -->
+<div class="theme-section">
+  <div class="section-title"><span style="font-size:22px">🏭</span> 산업별 긍·부정 요소 분석</div>
+  <div class="theme-grid">
+    <div class="theme-card" style="border-top:3px solid var(--green)">
+      <h3 style="color:var(--green)">🟢 긍정 요소 (산업별)</h3>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(46,213,115,0.2);color:var(--green)">⚡</span><strong>전력기기</strong> — 효성중공업 유안타 TP 4,200,000 "2Q 이익 레벨 더 커진다". 일진전기 Full CAPA 가동+UHV 북미 확대 3건. LS ELECTRIC 빅테크 반복 수주 구조 정착 3건. 산일전기 "Earnings proven, 밸류 할인 축소". 전력기기 전체가 구조적 업사이클</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(46,213,115,0.2);color:var(--green)">📱</span><strong>플랫폼/AI</strong> — NAVER 교보 TP 350K "에이전트 간 디지털 네이티브 결제". 카카오 "AI 슈퍼앱에 가장 가깝다". 양사 모두 커머스+AI 투자 확대 방향 일치. 크립토 + C2C 반등도 서포트</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(46,213,115,0.2);color:var(--green)">✈️</span><strong>항공 (1Q)</strong> — 대한항공 1Q OP 5,169억 컨센+34.5% 서프라이즈. 장거리 노선+화물 운임 호조. BUY 8건이 다수. 구조적 프리미엄 인정하는 시각 우세</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(46,213,115,0.2);color:var(--green)">🚢</span><strong>조선</strong> — 삼성중공업 "기대가 증명되는 구간" +40.6%. HD현대중공업 "따뜻한 실적, 시원한 수주" +53.8%. 한화오션 "6월 군함 수주 모멘텀 + 특수선". 글로벌 진출+수주잔고 역대급</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(46,213,115,0.2);color:var(--green)">💄</span><strong>K-뷰티</strong> — 에이피알 "Amaze" 유럽 B2B 폭발 지속. 클래시스 3건 "브라질+유럽 계단식 성장". 파마리서치 "2Q 성장 사이클 재개". 글로벌 채널 다변화 순항</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(46,213,115,0.2);color:var(--green)">🛒</span><strong>유통/백화점</strong> — 신세계 "백화점 턴어라운드+명품+외국인" 2건. 롯데쇼핑 "백화점 이익 비중 97%". BGF리테일 "레버리지 효과" 2건. 현대백화점 +71.3% 상승여력 1위</div>
+    </div>
+    <div class="theme-card" style="border-top:3px solid var(--red)">
+      <h3 style="color:var(--red)">🔴 부정 요소 (산업별)</h3>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(255,71,87,0.2);color:var(--red)">✈️</span><strong>항공 (2Q 전망)</strong> — 삼성 HOLD 하향 "2Q 유가+환율 역풍 본격화". 1Q 서프라이즈 지속가능성 의문. 이란 전쟁 → 유가 급등 시 비용 구조 악화. 의견 분열은 "2Q 방향성 불확실"을 반영</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(255,71,87,0.2);color:var(--red)">🚢</span><strong>해운</strong> — HMM HOLD "수요 증가 요인 확인 필요". 중동 전쟁 유가 상승은 비용 증가 요인. 컨테이너 운임 하락 추세 vs 벌크 부진 지속</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(255,71,87,0.2);color:var(--red)">🎵</span><strong>엔터테인먼트</strong> — 에스엠 TP 하향 시작(-18.8%), 대형 수급 쏠림+멀티플 하락. 스튜디오드래곤은 호조이나 업종 전체 분위기 위축. 상반기 모멘텀 공백 → TP 하향 압력</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(255,71,87,0.2);color:var(--red)">🔋</span><strong>2차전지</strong> — 에코프로비엠 TRADING BUY(정식 BUY 아님). 가동률 불확실. EV 수요 회복 지연으로 양극재·음극재 업체 전반 실적 부진. 유럽 내 경쟁 심화</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(255,71,87,0.2);color:var(--red)">👔</span><strong>섬유/의류</strong> — 한세실업 TP -22.2% (대신) "매출 성장률 부진". 관세 불확실성 + 글로벌 소비 둔화 영향. 영원무역도 방어주 성격으로 전환</div>
+      <div class="theme-item"><span class="theme-num" style="background:rgba(255,71,87,0.2);color:var(--red)">🏦</span><strong>증권/보험</strong> — 미래에셋증권 중립 유지(SpaceX 평가이익 일시적). 보험주는 금리 하락 시 투자손익 악화 리스크. 증권주는 거래대금 민감도 높아 매크로 변동성에 취약</div>
+    </div>
+  </div>
+</div>
+
+<!-- THEMES -->
+<div class="theme-section">
+  <div class="section-title"><span style="font-size:22px">⚠️</span> 핵심 테마 · 주의 종목</div>
+  <div class="theme-grid">
+    <div class="theme-card">
+      <h3>⭐ 핵심 테마</h3>
+      <div class="theme-item"><span class="theme-num">1</span><strong>대한항공 10건 "1Q 서프라이즈 but 의견 분열"</strong> — OP 5,169억 컨센+34.5% 상회. KB TP 36K "놀래야" vs 삼성 HOLD 하향 TP 26K "2Q 유가 역풍". 핵심 논쟁: 장거리 프리미엄 지속 vs 유류비+환율 역풍 2Q 본격화</div>
+      <div class="theme-item"><span class="theme-num">2</span><strong>전력기기 TP 최고가 행진 지속</strong> — 효성중공업 유안타 TP 4,200,000(+41.7%). 일진전기 "Full CAPA, 26년 가동률 100%" 3건. LS ELECTRIC "빅테크 반복 수주" 3건. HD현대일렉트릭 "일시적 조정, 방향성 유효". 산일전기 "밸류에이션 할인 축소" 3건</div>
+      <div class="theme-item"><span class="theme-num">3</span><strong>NAVER 4건 vs 카카오 4건 — AI 플랫폼 대전</strong> — NAVER: 교보 TP 350K "에이전트 네이티브 결제" vs DS투자 "AI 디레이팅 지속, 커머스+크립토 돌파구". 카카오: 교보 "카나리 외부 생태계" TP 76K vs DS투자 "AI 슈퍼앱에 가장 가깝다"</div>
+      <div class="theme-item"><span class="theme-num">4</span><strong>삼성화재 HOLD→BUY 상향</strong> — NH투자 "충분한 주가 조정 + 의미 있는 리레이팅 위해 전향적 자본정책 필요" TP 650K. 의견 상향은 금융주 중 유일</div>
+      <div class="theme-item"><span class="theme-num">5</span><strong>K-뷰티 클래시스 3건 "계단식 성장"</strong> — 삼성/신한/유안타 "브라질+유럽, 1Q 저점 확인 후 QoQ 계단식 성장". 에이피알 2건 "유럽 B2B 폭발" 지속</div>
+    </div>
+    <div class="theme-card">
+      <h3>⚠️ 주의 종목</h3>
+      <div class="caution-item"><span class="caution-stock">대한항공 HOLD 하향 (삼성×2)</span> — TP 32K→26K(-18.8%), "Solid 1Q but 2Q oil+forex headwinds". 10건 중 유일한 하향이나 삼성증권이라는 점에서 무게감</div>
+      <div class="caution-item"><span class="caution-stock">HMM (HOLD)</span> — 다올 "1Q Pre: 수요 증가 요인 확인 필요, 중동 전쟁 유가 상승은 비용 증가" TP 21K. 종가와 TP 거의 동일</div>
+      <div class="caution-item"><span class="caution-stock">미래에셋증권 (중립)</span> — SK증권 "SpaceX 관련 대규모 평가이익 반영, 판관비 연례적". 실적은 역대급이나 중립 유지</div>
+      <div class="caution-item"><span class="caution-stock">대한전선 TP < 종가</span> — BUY 유지이나 TP 39K vs 종가 41,250으로 종가가 TP를 상회. "고수익 프로젝트 비중 확대"에도 불구</div>
+      <div class="caution-item"><span class="caution-stock">에코프로비엠 TRADING BUY</span> — IBK투자 "1회성 제외해도 흑자, 2026년 바닥 찍고 올라오는 해" TP 220K. 정식 BUY가 아닌 TRADING BUY</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  본 콘텐츠는 단순 정보 전달 목적이며 투자 권유가 아닙니다. 투자 판단과 그에 따른 결과는 투자자 본인에게 있습니다.<br>
+  Data Source: FnGuide Analyst Report (2026.04.14) | Compiled by 월스트릿 나우
+</div>
+</div>
+
+<script>
+new Chart(document.getElementById('sectorCountChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['전력기기/건설/방산','항공/해운/조선','소비재/K-뷰티/유통','금융/자동차/소재','플랫폼/엔터'],
+    datasets:[{
+      label:'리포트 수',
+      data:[28,18,28,30,18],
+      backgroundColor:['#ffd700','#06d6a0','#ff4757','#1e90ff','#a855f7'],
+      borderRadius:8,
+      borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true,
+    indexAxis:'y',
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:'rgba(48,54,61,0.4)'},ticks:{color:'#8b949e',font:{size:12}}},
+      y:{grid:{display:false},ticks:{color:'#e6edf3',font:{size:13,family:'Noto Sans KR',weight:'600'}}}
+    }
+  }
+});
+</script>
+</body>
+</html>
